@@ -13,6 +13,9 @@ class InsertionSort:
             self.arr[j + 1] = element
         return True
 
+    # Optional: A method to perform the entire sort at once
+    # This can be useful for testing or if you want to sort without stepping through the process
+    # Use this method before calling next_step() if you want to sort the array completely
     def insertion_sort(self):
         arr_copy = self.arr.copy()
         for i in range(self.n):

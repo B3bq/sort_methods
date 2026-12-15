@@ -25,8 +25,8 @@ class BubbleSort:
         return False
 
     # Optional: A method to perform the entire sort at once
-    # This can be useful for testing or if you want to sort without stepping through the process.
-    # Use this method berofe calling step() if you want to sort the array completely.
+    # This can be useful for testing or if you want to sort without stepping through the process
+    # Use this method berofe calling step() if you want to sort the array completely
     def bubble_sort(self):
         arr_copy = self.arr.copy()
         n = len(arr_copy)
