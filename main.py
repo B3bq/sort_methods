@@ -1,4 +1,5 @@
 import tkinter as TK
+import tkinter.ttk as ttk
 import random
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
@@ -11,22 +12,29 @@ def generate_random_numbers():
     random_numbers = [random.randint(1, 100) for _ in range(10)]
     return random_numbers
 
-def _quit():
-    root.quit()
-    root.destroy()
 
 if __name__ == "__main__":
     root = TK.Tk()
-    root.title("Random Number Generator")
+    root.title("Sort methods")
+    style = ttk.Style()
+    root.configure(bg="#000")
+    style.configure("TButton", padding=6, relief="flat", background="#ccc")
 
-    # Create a label to display the random numbers
-    label = TK.Label(root, text="Random Numbers: " + str(generate_random_numbers()))
-    label.pack(pady=10)
 
-    # Create a button to generate new random numbers
-    def update_numbers():
-        new_numbers = generate_random_numbers()
-        label.config(text="Random Numbers: " + str(new_numbers))
+    button = ttk.Button(root, text="Bubble Sort", command=lambda: print('Bubble Sort button clicked'), style="TButton")
+    button.pack()
+
+    button = ttk.Button(root, text="Selection Sort", command=lambda: print('Selection Sort button clicked'), style="TButton")
+    button.pack()
+
+    button = ttk.Button(root, text="Insertion Sort", command=lambda: print('Insertion Sort button clicked'), style="TButton")
+    button.pack()
+
+    button = ttk.Button(root, text="Linear Search", command=lambda: print('Linear Search button clicked'), style="TButton")
+    button.pack()
+
+    button = ttk.Button(root, text="Binary Search", command=lambda: print('Binary Search button clicked'), style="TButton")
+    button.pack()
 
     fig = Figure(figsize=(5, 4), dpi=100)
     t = np.arange(0, 3, .01)
@@ -35,12 +43,5 @@ if __name__ == "__main__":
     canvas = FigureCanvasTkAgg(fig, master=root)  # A tk.DrawingArea.
     canvas.draw()
     canvas.get_tk_widget().pack(side=TK.TOP, fill=TK.BOTH, expand=1)
-
-    button = TK.Button(root, text="Generate New Numbers", command=update_numbers)
-    button.pack(pady=10)
-
-    # Create a button to quit the application
-    quit_button = TK.Button(root, text="Quit", command=_quit)
-    quit_button.pack(pady=10)
 
     root.mainloop()
