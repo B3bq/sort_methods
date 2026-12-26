@@ -13,35 +13,67 @@ def generate_random_numbers():
     return random_numbers
 
 
+class App(TK.Tk):
+    def __init__(self):
+        super().__init__()
+
+        self.title("Sort methods")
+        self.configure(bg="#f0f0f0")
+        self.geometry("800x600")
+
+        geometryX = 0
+        geometryY = 0
+
+        self.geometry("+%d+%d" % (geometryX, geometryY))
+        
+        style  = ttk.Style(self)
+        if "clam" in style.theme_names():
+            style.theme_use("clam")
+        
+        style.configure(
+            "Sort.TButton",
+            background="#c4c4c4",
+            foreground="#000",
+            font=("Arial", 12),
+            padding=(10, 6),
+        )
+        style.map(
+            "Sort.TButton",
+            background=[("active", "#878787")],
+            foreground=[("active", "#000")],
+        )
+
+        buttons = (
+            ("bubble_btn", "Bubble Sort"),
+            ("selection_btn", "Selection Sort"),
+            ("insertion_btn", "Insertion Sort"),
+            ("linear_btn", "Linear Search"),
+            ("binary_btn", "Binary Search"),
+        )
+        for index, (attribute, label) in enumerate(buttons):
+            button = ttk.Button(
+                self,
+                text=label,
+                command=lambda name=label: print(f"{name} button clicked"),
+                style="Sort.TButton",
+                width=20,
+            )
+            button.place(x=28, y=78 + index * 39)
+            setattr(self, attribute, button)
+
+        self.entry = ttk.Entry(self, width=30)
+        self.entry.place(x=28, y=30)
+
+        self.figure = Figure(figsize=(5, 4), dpi=100)
+        self.ax = self.figure.add_subplot(111)
+
+        self.canvas = FigureCanvasTkAgg(self.figure, master=self)
+        self.canvas.draw()
+
+        self.canvas.get_tk_widget().place(x=300, y=30)
+        
+
+
 if __name__ == "__main__":
-    root = TK.Tk()
-    root.title("Sort methods")
-    style = ttk.Style()
-    root.configure(bg="#000")
-    style.configure("TButton", padding=6, relief="flat", background="#ccc")
-
-
-    button = ttk.Button(root, text="Bubble Sort", command=lambda: print('Bubble Sort button clicked'), style="TButton")
-    button.pack()
-
-    button = ttk.Button(root, text="Selection Sort", command=lambda: print('Selection Sort button clicked'), style="TButton")
-    button.pack()
-
-    button = ttk.Button(root, text="Insertion Sort", command=lambda: print('Insertion Sort button clicked'), style="TButton")
-    button.pack()
-
-    button = ttk.Button(root, text="Linear Search", command=lambda: print('Linear Search button clicked'), style="TButton")
-    button.pack()
-
-    button = ttk.Button(root, text="Binary Search", command=lambda: print('Binary Search button clicked'), style="TButton")
-    button.pack()
-
-    fig = Figure(figsize=(5, 4), dpi=100)
-    t = np.arange(0, 3, .01)
-    fig.add_subplot(111).plot(t, 2 * np.sin(2 * np.pi * t))
-
-    canvas = FigureCanvasTkAgg(fig, master=root)  # A tk.DrawingArea.
-    canvas.draw()
-    canvas.get_tk_widget().pack(side=TK.TOP, fill=TK.BOTH, expand=1)
-
-    root.mainloop()
+    app = App()
+    app.mainloop()
