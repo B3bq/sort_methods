@@ -1,42 +1,27 @@
-import tkinter as TK
-import tkinter.ttk as ttk
 import random
-import matplotlib.pyplot as plt
-import matplotlib.animation as animation
+import tkinter as TK
+from tkinter import messagebox, ttk
+
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
-import numpy as np
-
-from methods.bubble import BubbleSort
-from methods.selection import SelectionSort
-from methods.insertion import InsertionSort
-from methods.linear import LinearSearch
-from methods.binary import BinarySearch
-
-
-def generate_random_numbers():
-    # Generate a list of 10 random numbers between 1 and 100
-    random_numbers = [random.randint(1, 100) for _ in range(10)]
-    return random_numbers
 
 
 class App(TK.Tk):
     def __init__(self):
         super().__init__()
+        self.numbers = []
+        self._configure_window()
+        self._create_widgets()
 
+    def _configure_window(self):
         self.title("Sort methods")
         self.configure(bg="#f0f0f0")
         self.geometry("800x600")
 
-        geometryX = 0
-        geometryY = 0
-
-        self.geometry("+%d+%d" % (geometryX, geometryY))
-        
-        style  = ttk.Style(self)
+        style = ttk.Style(self)
         if "clam" in style.theme_names():
             style.theme_use("clam")
-        
+
         style.configure(
             "Sort.TButton",
             background="#c4c4c4",
@@ -50,6 +35,7 @@ class App(TK.Tk):
             foreground=[("active", "#000")],
         )
 
+    def _create_widgets(self):
         buttons = (
             ("bubble_btn", "Bubble Sort"),
             ("selection_btn", "Selection Sort"),
@@ -68,17 +54,53 @@ class App(TK.Tk):
             button.place(x=28, y=78 + index * 39)
             setattr(self, attribute, button)
 
+        ttk.Label(self, text="Number of values:").place(x=28, y=8)
         self.entry = ttk.Entry(self, width=30)
+        self.entry.insert(0, "10")
         self.entry.place(x=28, y=30)
+
+        self.generate_btn = ttk.Button(
+            self,
+            text="Generate and plot",
+            command=self._generate_and_plot,
+            style="Sort.TButton",
+            width=20,
+        )
+        self.generate_btn.place(x=28, y=285)
 
         self.figure = Figure(figsize=(5, 4), dpi=100)
         self.ax = self.figure.add_subplot(111)
-
         self.canvas = FigureCanvasTkAgg(self.figure, master=self)
         self.canvas.draw()
-
         self.canvas.get_tk_widget().place(x=300, y=30)
-        
+
+    @staticmethod
+    def generate_random_numbers(count):
+        return [random.randint(1, 100) for _ in range(count)]
+
+    def _generate_and_plot(self):
+        try:
+            count = int(self.entry.get())
+            if not 1 <= count <= 100:
+                raise ValueError
+        except ValueError:
+            messagebox.showerror(
+                "Invalid count",
+                "Enter a whole number between 1 and 100.",
+                parent=self,
+            )
+            return
+
+        self.numbers = self.generate_random_numbers(count)
+        self.ax.clear()
+        self.ax.bar(range(1, count + 1), self.numbers, color="#5687c5")
+        self.ax.set_title("Generated random numbers")
+        self.ax.set_xlabel("Number index")
+        self.ax.set_ylabel("Value")
+        self.ax.set_ylim(0, 110)
+        self.ax.grid(axis="y", alpha=0.25)
+        self.figure.tight_layout()
+        self.canvas.draw()
 
 
 if __name__ == "__main__":
