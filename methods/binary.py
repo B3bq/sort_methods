@@ -1,18 +1,30 @@
-def binary_search(arr, target):
-    left, right = 0, len(arr) - 1
+class BinarySearch:
+    def __init__(self, arr):
+        self.arr = arr
+        self.left = 0
+        self.right = len(arr) - 1
+        self.mid = None
+        self.target = None
+        self.found_index = -1
 
-    while left <= right:
-        mid = left + (right - left) // 2
+    def set_target(self, target):
+        self.target = target
+        self.left = 0
+        self.right = len(self.arr) - 1
+        self.found_index = -1
+
+    def step(self):
+        if self.left <= self.right:
+            self.mid = self.left + (self.right - self.left) // 2
 
         # Check if the target is present at mid
-        if arr[mid] == target:
-            return mid
+        if self.arr[self.mid] == self.target:
+            self.found_index = self.mid
+            return self.found_index
         # If target is greater, ignore left half
-        elif arr[mid] < target:
-            left = mid + 1
+        elif self.arr[self.mid] < self.target:
+            self.left = self.mid + 1
         # If target is smaller, ignore right half
         else:
-            right = mid - 1
-
-    # Target was not found in the array
-    return -1
+            self.right = self.mid - 1
+        return -1  # Target not found in this step
