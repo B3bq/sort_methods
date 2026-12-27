@@ -17,6 +17,7 @@ class App(TK.Tk):
         self.title("Sort methods")
         self.configure(bg="#f0f0f0")
         self.geometry("800x600")
+        self.resizable(False, False)
 
         style = ttk.Style(self)
         if "clam" in style.theme_names():
@@ -74,6 +75,16 @@ class App(TK.Tk):
         self.canvas.draw()
         self.canvas.get_tk_widget().place(x=300, y=30)
 
+        puse_icon = '❚❚'
+        self.play_btn = ttk.Button(self, text='▷', width=3)
+        self.play_btn.place(x=549, y=450)
+
+        self.next_step_btn = ttk.Button(self, text='⇥', width=3)
+        self.next_step_btn.place(x=599, y=450)
+
+        self.previous_step_btn = ttk.Button(self, text='⇤', width=3)
+        self.previous_step_btn.place(x=499, y=450)
+
     @staticmethod
     def generate_random_numbers(count):
         return [random.randint(1, 100) for _ in range(count)]
@@ -93,12 +104,28 @@ class App(TK.Tk):
 
         self.numbers = self.generate_random_numbers(count)
         self.ax.clear()
-        self.ax.bar(range(1, count + 1), self.numbers, color="#5687c5")
+        bars = self.ax.bar(range(1, count + 1), self.numbers, color="#5687c5")
         self.ax.set_title("Generated random numbers")
-        self.ax.set_xlabel("Number index")
-        self.ax.set_ylabel("Value")
-        self.ax.set_ylim(0, 110)
-        self.ax.grid(axis="y", alpha=0.25)
+        self.ax.set_ylim(0, max(self.numbers) * 1.15)
+        self.ax.set_xticks([])
+        self.ax.set_yticks([])
+        for spine in self.ax.spines.values():
+            spine.set_visible(False)
+
+        for bar in bars:
+            height = bar.get_height()
+            self.ax.annotate(
+                str(int(height)),
+                xy=(bar.get_x() + bar.get_width() / 2, height),
+                xytext=(0, 3),
+                xycoords="data",
+                textcoords="offset points",
+                ha="center",
+                va="bottom",
+                fontsize=9,
+                fontweight="bold",
+            )
+
         self.figure.tight_layout()
         self.canvas.draw()
 
