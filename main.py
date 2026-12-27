@@ -7,6 +7,13 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 import numpy as np
 
+from methods.bubble import BubbleSort
+from methods.selection import SelectionSort
+from methods.insertion import InsertionSort
+from methods.linear import LinearSearch
+from methods.binary import BinarySearch
+
+
 def generate_random_numbers():
     # Generate a list of 10 random numbers between 1 and 100
     random_numbers = [random.randint(1, 100) for _ in range(10)]
