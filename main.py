@@ -86,6 +86,15 @@ class App(TK.Tk):
 
         self.figure = Figure(figsize=(5, 4), dpi=100)
         self.ax = self.figure.add_subplot(111)
+        self.ax.axis('off')
+        self.ax.text(
+            0.5, 0.5,
+            'Pick a sort/search method',
+            ha='center',
+            va='center',
+            fontsize=20,
+            transform=self.ax.transAxes
+        )
         self.canvas = FigureCanvasTkAgg(self.figure, master=self)
         self.canvas.draw()
         self.canvas.get_tk_widget().place(x=300, y=30)
