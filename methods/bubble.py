@@ -1,28 +1,31 @@
 class BubbleSort:
-    def __init__(self, arr):
+    def __init__(self, arr=[]):
         self.arr = arr
-        self.n = len(arr)
-        self.i = 0
-        self.j = 0
         self.swapped = False
 
-    def step(self):
-        if self.i < self.n:
-            if self.j < self.n - self.i - 1:
-                if self.arr[self.j] > self.arr[self.j + 1]:
-                    # Swap the elements
-                    self.arr[self.j], self.arr[self.j + 1] = self.arr[self.j + 1], self.arr[self.j]
-                    self.swapped = True
-                self.j += 1
-            else:
-                if not self.swapped:
-                    # No swaps were made, the array is sorted
-                    return True
-                # Reset for the next pass
-                self.swapped = False
-                self.j = 0
-                self.i += 1
-        return False
+    def _snapshot(self, values, active=(), found=None, message=""):
+        return {
+            "values": values.copy(),
+            "active": set(active),
+            "found": found,
+            "message": message
+        }
+   
+    def bubble_trace(self, values):
+        snapshots = [self._snapshot(values, message="Start: Bubble Sort")]
+        n = len(values)
+        for i in range(n):
+            swapped = False
+            for j in range(n - i - 1):
+                snapshots.append(self._snapshot(values, (j, j + 1), message=f"Compare positions {j + 1} and {j + 2}"))
+                if values[j] > values[j + 1]:
+                    values[j], values[j + 1] = values[j + 1], values[j]
+                    swapped = True
+                    snapshots.append(self._snapshot(values, (j, j + 1), message=f"Swap positions {j + 1} and {j + 2}"))
+            if not swapped:
+                break
+        snapshots.append(self._snapshot(values, message="Bubble Sort complete"))
+        return snapshots
 
     # Optional: A method to perform the entire sort at once
     # This can be useful for testing or if you want to sort without stepping through the process
