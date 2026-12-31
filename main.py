@@ -37,6 +37,10 @@ class App(TK.Tk):
         )
 
     def _create_widgets(self):
+        ttk.Label(self, text="Enter your numbers:").place(x=28, y=8)
+        self.entry_user = ttk.Entry(self, width=30)
+        self.entry_user.place(x=28, y=30)
+        
         buttons = (
             ("bubble_btn", "Bubble Sort"),
             ("selection_btn", "Selection Sort"),
@@ -55,10 +59,10 @@ class App(TK.Tk):
             button.place(x=28, y=78 + index * 39)
             setattr(self, attribute, button)
 
-        ttk.Label(self, text="Number of values:").place(x=28, y=8)
+        ttk.Label(self, text="Number of values:").place(x=28, y=330)
         self.entry = ttk.Entry(self, width=30)
         self.entry.insert(0, "10")
-        self.entry.place(x=28, y=30)
+        self.entry.place(x=28, y=350)
 
         self.generate_btn = ttk.Button(
             self,
@@ -67,7 +71,7 @@ class App(TK.Tk):
             style="Sort.TButton",
             width=20,
         )
-        self.generate_btn.place(x=28, y=285)
+        self.generate_btn.place(x=28, y=380)
 
         self.figure = Figure(figsize=(5, 4), dpi=100)
         self.ax = self.figure.add_subplot(111)
