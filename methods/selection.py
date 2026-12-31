@@ -1,5 +1,5 @@
 class SelectionSort:
-    def __init__(self, data):
+    def __init__(self, data=[]):
         self.data = data
 
     def _snapshot(self, values, active=(), found=None, message=""):
