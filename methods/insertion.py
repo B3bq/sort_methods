@@ -10,7 +10,7 @@ class InsertionSort:
             "message": message
         }
     
-    def _insertion_trace(self, values):
+    def insertion_trace(self, values):
         snapshots = [self._snapshot(values, message="Start: Insertion Sort")]
         n = len(values)
         for i in range(1, n):

@@ -7,7 +7,7 @@ class LinearSearch:
             "message": message
         }
         
-    def _linear_trace(self, values, target):
+    def linear_trace(self, values, target):
         snapshots = [self._snapshot(values, message=f"Start: Linear Search for {target}")]
         for i, value in enumerate(values):
             if value == target:

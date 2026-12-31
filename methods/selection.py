@@ -10,7 +10,7 @@ class SelectionSort:
             "message": message
         }
    
-    def _selection_trace(self, values):
+    def selection_trace(self, values):
         snapshots = [self._snapshot(values, message="Start: Selection Sort")]
         n = len(values)
         for i in range(n):

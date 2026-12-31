@@ -7,7 +7,7 @@ class BinarySearch:
             "message": message
         }
     
-    def _binary_trace(self, values, target):
+    def binary_trace(self, values, target):
         snapshots = [self._snapshot(values, message=f"Start: Binary Search for {target}")]
         left = 0
         right = len(values) - 1
