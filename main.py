@@ -27,7 +27,7 @@ class App(TK.Tk):
     def _configure_window(self):
         self.title("Sort methods")
         self.configure(bg="#f0f0f0")
-        self.geometry("800x600")
+        self.geometry("850x600")
         self.resizable(False, False)
 
         style = ttk.Style(self)
@@ -99,13 +99,25 @@ class App(TK.Tk):
         self.canvas.draw()
         self.canvas.get_tk_widget().place(x=300, y=30)
 
+        self.step_label = ttk.Label(
+            self,
+            text="Comments will appear here",
+            font=("Arial", 12),
+            borderwidth=3,
+            relief="solid",
+            anchor="center",
+            width=54,
+            padding=5
+        )
+        self.step_label.place(x=300, y=450)
+
         self.play_btn = ttk.Button(self, text='▷', command=self._toggle_animation, width=6)
-        self.play_btn.place(x=549, y=450)
+        self.play_btn.place(x=530, y=500)
 
         self.next_step_btn = ttk.Button(self, text='⇥', command=self._next_step, width=6)
-        self.next_step_btn.place(x=609, y=450)
+        self.next_step_btn.place(x=590, y=500)
         self.previous_step_btn = ttk.Button(self, text='⇤', command=self._previous_step, width=6)
-        self.previous_step_btn.place(x=489, y=450)
+        self.previous_step_btn.place(x=470, y=500)
 
     @staticmethod
     def generate_random_numbers(count):
@@ -229,12 +241,13 @@ class App(TK.Tk):
         state = self.snapshots[self.step_index]
 
         if self.selected_method:
-            title = f"{self.selected_method} - Step {self.step_index + 1}/{len(self.snapshots)}"
+            title = f"{self.selected_method} - Step {self.step_index + 1}"
         else:
             title = "Generated random numbers"
         if state["message"]:
-            title = f"{title}\n{state['message']}"
+            title = f"{title}"
 
+        self._step_comment(state["message"])
         self._plot_snapshot(state["values"], state["active"], title, state["found"])
 
     def _plot_snapshot(self, values, active_indices, title, found_index=None):
@@ -273,6 +286,8 @@ class App(TK.Tk):
         self.figure.tight_layout()
         self.canvas.draw()
 
+    def _step_comment(self, text):
+        self.step_label.configure(text=text)
 
 if __name__ == "__main__":
     app = App()
